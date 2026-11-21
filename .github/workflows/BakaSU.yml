@@ -1,5 +1,5 @@
-name: BakaSU
-on: push
+name: sukisu_nova
+on: workflow_dispatch
 
 jobs:
   build:
@@ -13,7 +13,7 @@ jobs:
           sudo apt-get update
           sudo apt install tree
           sudo apt-get install -y --no-install-recommends \
-            libelf-dev bison flex bc libssl-dev
+          libelf-dev bison flex bc libssl-dev
           git clone --depth=1 https://github.com/picasso09/clang-11.0.1-r383902.git /opt/clang11
           ln -sfn /opt/clang11 /opt/clang12
           /opt/clang11/bin/clang --version
@@ -98,8 +98,8 @@ jobs:
           fi
       - name: 集成 BakaSU + SUSFS
         run: |
-          echo "=== 1. BakaSU setup ==="
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+          echo "=== 1. sukisu_nova setup ==="
+          curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
           ls -la KernelSU/ | head -20
 
           echo "=== 2. SUSFS inline hook patches ==="
@@ -126,7 +126,7 @@ jobs:
             grep -n "smap_gather_stats" "$F" | head -5
             sed -n '/static void smap_gather_stats/,/^}/p' "$F" | head -30
           fi
-       - name: 编译内核
+      - name: 编译内核
         run: |
           export PATH="/opt/clang12/bin:/opt/gcc-arm64/bin:/opt/gcc-arm32/bin:$PATH"
           export ARCH=arm64
@@ -180,7 +180,7 @@ jobs:
       - name: 上传编译产物
         uses: actions/upload-artifact@v4
         with:
-          name: Resukisu
+          name: Sukisu_Nova with Droidspaces
           path: |
             out/arch/arm64/boot/Image
             out/arch/arm64/boot/Image.gz
